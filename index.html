@@ -539,10 +539,156 @@
     .coding-table td { border: none; padding: 4px 10px; }
   }
 
+
+  /* Prominent Clinical Mode Switcher */
+  .mode-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-bar-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-right: 4px;
+  }
+  .mode-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+  .mode-btn {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .mode-btn:hover { background: #e2e8f0; color: var(--text); border-color: #94a3b8; }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+  }
+
+  /* Guide Button in Topbar */
+  .btn-guide {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+  }
+  .btn-guide:hover {
+    background: #15803d;
+    color: #ffffff;
+    border-color: #15803d;
+  }
+
+  /* Interactive Guided Tour (Spotlight + Popover) */
+  #tour-shield {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: transparent;
+  }
+  #tour-spotlight {
+    position: fixed;
+    z-index: 9991;
+    border-radius: 10px;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 3px #38bdf8;
+    pointer-events: none;
+    transition: top .22s ease, left .22s ease, width .22s ease, height .22s ease;
+  }
+  #tour-popover {
+    position: fixed;
+    z-index: 9995;
+    width: min(400px, calc(100vw - 24px));
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    padding: 16px 18px 14px;
+    transition: top .2s ease, left .2s ease;
+  }
+  .tour-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tour-step-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .tour-close {
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .tour-close:hover { background: var(--surface-2); color: var(--text); }
+  .tour-title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .tour-body {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .tour-body strong { color: var(--text); }
+  .tour-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .tour-dots { display: inline-flex; gap: 5px; align-items: center; }
+  .tour-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tour-dot.active { width: 18px; background: var(--primary-mid); }
+  .tour-actions { display: inline-flex; gap: 6px; }
+
   /* Print Styles (Clean PDF Export) */
   @media print {
     body { background: #fff; font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .topbar, .tabs, .no-print, .banner-gdpr, .btn, input[type="file"] { display: none !important; }
+    .topbar, .tabs, .no-print, .banner-gdpr, .btn, input[type="file"], #tour-shield, #tour-spotlight, #tour-popover { display: none !important; }
     .container { max-width: 100%; padding: 0; }
     .card, .chart-card, .kpi { box-shadow: none; break-inside: avoid; border-color: #cbd5e1; }
     .charts-2col { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -572,10 +718,11 @@
         <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
         <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
       </div>
+      <button class="btn btn-guide" onclick="startTour()" id="ui-btnGuide">Tour Guide</button>
       <button class="btn btn-dark" onclick="loadDemoForMode()" id="ui-btnDemo">Load Demo Case</button>
       <button class="btn btn-dark" onclick="saveJson()" id="ui-btnSaveJson">Save .JSON</button>
       <button class="btn btn-dark" onclick="triggerLoadJson()" id="ui-btnLoadJson">Load .JSON</button>
-      <button class="btn btn-teal" onclick="exportCsv()" id="ui-btnExportCsv">Export CSV (R)</button>
+      <button class="btn btn-dark" onclick="exportCsv()" id="ui-btnExportCsv">Export CSV (R)</button>
       <button class="btn btn-primary" onclick="printReport()" id="ui-btnPrint">Print / Save PDF</button>
     </div>
   </div>
@@ -599,7 +746,7 @@
   </div>
 
   <!-- Case Metadata -->
-  <section class="card no-print">
+  <section class="card no-print" id="meta-card">
     <div class="meta-grid">
       <div class="field">
         <label for="inp-caseId" id="ui-caseId">Pseudonymous Case / System ID</label>
@@ -613,13 +760,13 @@
         <label for="inp-niches" id="ui-primaryNiches">Primary Relational Niches</label>
         <input type="text" id="inp-niches" oninput="updateMeta('primaryNiches', this.value)" />
       </div>
-      <div class="field">
-        <label for="inp-mode" id="ui-modeLabel">Clinical Mode</label>
-        <select id="inp-mode" onchange="setMode(this.value)">
-          <option value="individual" id="opt-modeA"></option>
-          <option value="dyad" id="opt-modeB"></option>
-          <option value="family" id="opt-modeC"></option>
-        </select>
+    </div>
+    <div class="mode-bar" id="mode-switcher-wrap">
+      <span class="mode-bar-label" id="ui-modeLabel">Clinical Mode</span>
+      <div class="mode-group" role="group" aria-label="Clinical Mode">
+        <button type="button" class="mode-btn active" data-mode="individual" id="btn-modeA" onclick="setMode('individual')"></button>
+        <button type="button" class="mode-btn" data-mode="dyad" id="btn-modeB" onclick="setMode('dyad')"></button>
+        <button type="button" class="mode-btn" data-mode="family" id="btn-modeC" onclick="setMode('family')"></button>
       </div>
     </div>
     <div class="pii-note" id="ui-piiWarn"></div>
@@ -673,7 +820,7 @@
         <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;" id="ui-reportSub"></div>
         <div id="report-meta-line" style="font-size:12px; font-weight:700; color:var(--text); margin-top:6px;"></div>
       </div>
-      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div class="no-print" id="report-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-teal" onclick="autoDraftReport()" id="ui-btnAutoDraft"></button>
         <button class="btn btn-primary" onclick="printReport()" id="ui-btnPrint2"></button>
       </div>
@@ -694,6 +841,25 @@
     <pre class="code-block" id="r-script-pre"></pre>
   </section>
 </main>
+
+<!-- Interactive Guided Tour Overlay -->
+<div id="tour-shield" class="hidden" aria-hidden="true"></div>
+<div id="tour-spotlight" class="hidden" aria-hidden="true"></div>
+<div id="tour-popover" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div class="tour-head">
+    <span class="tour-step-badge" id="tour-step-badge"></span>
+    <button type="button" class="tour-close" onclick="closeTour()" aria-label="Close">×</button>
+  </div>
+  <h4 class="tour-title" id="tour-title"></h4>
+  <div class="tour-body" id="tour-body"></div>
+  <div class="tour-foot">
+    <div class="tour-dots" id="tour-dots"></div>
+    <div class="tour-actions">
+      <button type="button" class="btn btn-sm" id="tour-prev" onclick="prevTourStep()"></button>
+      <button type="button" class="btn btn-sm btn-primary" id="tour-next" onclick="nextTourStep()"></button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ==================== EMBEDDED VERIFIED DATASET ====================
@@ -1226,10 +1392,12 @@ function updateStaticI18n() {
   document.getElementById('inp-caseId').placeholder = t('caseIdPh');
   document.getElementById('inp-niches').placeholder = t('primaryNichesPh');
   document.getElementById('inp-search').placeholder = t('searchPh');
-  document.getElementById('opt-modeA').textContent = t('modeA');
-  document.getElementById('opt-modeB').textContent = t('modeB');
-  document.getElementById('opt-modeC').textContent = t('modeC');
-  document.getElementById('inp-mode').value = state.mode;
+  document.getElementById('btn-modeA').textContent = t('modeA');
+  document.getElementById('btn-modeB').textContent = t('modeB');
+  document.getElementById('btn-modeC').textContent = t('modeC');
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+  const gBtn = document.getElementById('ui-btnGuide');
+  if (gBtn && TOUR_I18N[state.lang]) gBtn.textContent = TOUR_I18N[state.lang].btnGuide;
   document.getElementById('inp-caseId').value = state.meta.caseId;
   document.getElementById('inp-date').value = state.meta.date;
   document.getElementById('inp-niches').value = state.meta.primaryNiches;
@@ -1758,7 +1926,7 @@ function renderAll() {
 }
 
 // ==================== INTERACTIONS ====================
-function setLang(lang) { state.lang = lang; renderAll(); }
+function setLang(lang) { state.lang = lang; renderAll(); if (tourState.active) renderTourStep(); }
 function setTab(tab) {
   state.tab = tab;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -2233,6 +2401,349 @@ function fallbackCopy(text, cb) {
   document.body.removeChild(ta);
   cb();
 }
+
+
+// ==================== INTERACTIVE GUIDED TOUR (4 LANGUAGES) ====================
+const TOUR_I18N = {
+  en: {
+    btnGuide: 'Tour Guide',
+    stepOf: (i, n) => `Step ${i} of ${n}`,
+    prev: 'Back',
+    next: 'Next →',
+    done: 'Finish',
+    steps: [
+      {
+        tab: 'coding',
+        selector: '.banner-gdpr',
+        title: '100% Local & Privacy-First (GDPR)',
+        body: 'All calculations run locally in your browser—no clinical data is ever transmitted to or stored on any server. Always enter a <strong>pseudonymous Case ID</strong> (e.g., CASE-2026-01) and never real patient names.'
+      },
+      {
+        tab: 'coding',
+        selector: '#mode-switcher-wrap',
+        title: 'Three Clinical Modes: Individual, Dyadic & Family',
+        body: 'Switch seamlessly between <strong>Mode A (Individual + Pre/Post)</strong>, <strong>Mode B (Couple / Therapy Dyad)</strong> with 8 reciprocal loops, and <strong>Mode C (Family / Mini-Group, 3–6 members)</strong> with Systemic Load Share and 5 ecological archetypes.'
+      },
+      {
+        tab: 'coding',
+        selector: '#ui-btnDemo',
+        title: 'Explore Immediately with a Demo Case',
+        body: 'Click <strong>Load Demo Case</strong> to populate a complete sample case matching your currently selected mode (Individual, Dyad, or 4-member Family) and inspect all charts and tables right away.'
+      },
+      {
+        tab: 'coding',
+        selector: '#coding-accordions .acc:first-child',
+        ensureOpenD1: true,
+        title: 'Coding Grid (72 Items) & Active Niches',
+        body: 'Rate each active strategy, tactic, or style on <strong>Salience (0–3)</strong> and <strong>Rigidity (0–3)</strong> to compute <strong>Lock-In (Sal × Rig)</strong>. Low rigidity (0–1) marks an <em>Adaptive Resource</em>; maximum rigidity (3) marks <em>Locked-In Allocation</em>. Tag where it occurs via <strong>FoO</strong> (Family of Origin), <strong>P</strong> (Partner), <strong>W</strong> (Work/Peers), and <strong>T</strong> (Therapy).'
+      },
+      {
+        tab: 'coding',
+        selector: '#kpi-strip',
+        title: 'Live Systemic Indicators',
+        body: 'As you code, these 5 indicators update in real time: Active Constructs, intact Adaptive Bandwidth, Locked-In Allocations & Repertoire Narrowing Ratio, Dominant Style (<strong>Dom</strong>) & Flexibility Entropy (<strong>H</strong>), and the Prevailing Systemic Regime.'
+      },
+      {
+        tab: 'profile',
+        selector: '#profile-content > :first-child',
+        title: 'Visual Profile & Multi-Level Analysis',
+        body: 'Inspect the <strong>Domain Radar</strong>, <strong>Interpersonal Style Simplex</strong>, <strong>Functional Bandwidth</strong>, <strong>Top-Down vs. Bottom-Up triangulation</strong>, <strong>Cross-Niche table</strong>, and <strong>Pre/Post (T0 → T1)</strong> unfreezing comparison—or Dyadic Loops & Family Archetypes in Modes B and C.'
+      },
+      {
+        tab: 'report',
+        selector: '#report-header-actions',
+        title: 'Collaborative Report, PDF, JSON & R Export',
+        body: 'Click <strong>Auto-Draft</strong> to synthesize the 7 non-pathologizing feedback points, then <strong>Print / Save PDF</strong> for session feedback. Use <strong>Save/Load .JSON</strong> in the top bar to archive cases locally and <strong>Export CSV (R)</strong> for reproducible verification in Base R (Tab 4).'
+      }
+    ]
+  },
+  it: {
+    btnGuide: 'Tour Guide',
+    stepOf: (i, n) => `Passo ${i} di ${n}`,
+    prev: 'Indietro',
+    next: 'Avanti →',
+    done: 'Fine',
+    steps: [
+      {
+        tab: 'coding',
+        selector: '.banner-gdpr',
+        title: '100% Locale e Sicuro (GDPR)',
+        body: 'Tutti i calcoli avvengono localmente nel tuo browser: nessun dato clinico viene mai inviato o salvato su server esterni. Usa sempre un <strong>ID Caso pseudonimizzato</strong> (es. CASO-2026-01) e mai nome e cognome reali.'
+      },
+      {
+        tab: 'coding',
+        selector: '#mode-switcher-wrap',
+        title: 'Tre Modalità Cliniche: Individuale, Diadica e Famiglia',
+        body: 'Passa liberamente tra <strong>Modalità A (Individuale + Pre/Post)</strong>, <strong>Modalità B (Diadica: Coppia / Terapia)</strong> con gli 8 loop reciproci, e <strong>Modalità C (Famiglia / Mini-Gruppo, 3–6 membri)</strong> con Quota di Carico Sistemico e 5 archetipi ecologici.'
+      },
+      {
+        tab: 'coding',
+        selector: '#ui-btnDemo',
+        title: 'Prova Subito con un Caso Demo',
+        body: 'Clicca <strong>Carica Caso Demo</strong> per popolare istantaneamente un caso completo coerente con la modalità selezionata (Individuale, Coppia o Famiglia di 4 membri) ed esplorare subito tutti i grafici.'
+      },
+      {
+        tab: 'coding',
+        selector: '#coding-accordions .acc:first-child',
+        ensureOpenD1: true,
+        title: 'Griglia di Codifica (72 Voci) e Nicchie Attive',
+        body: 'Valuta ogni voce attiva per <strong>Salienza (0–3)</strong> e <strong>Rigidità (0–3)</strong> ottenendo il <strong>Lock-In (Sal × Rig)</strong>. Rigidità 0–1 indica una <em>Risorsa Adattativa</em>; rigidità 3 un’<em>Allocazione Locked-In</em>. Indica i contesti attivi con <strong>FoO</strong> (Famiglia d’Origine), <strong>P</strong> (Partner), <strong>W</strong> (Lavoro/Pari) e <strong>T</strong> (Seduta di Terapia).'
+      },
+      {
+        tab: 'coding',
+        selector: '#kpi-strip',
+        title: 'Cruscotto KPI in Tempo Reale',
+        body: 'Mentre codifichi, questi 5 indicatori si aggiornano dal vivo: Costrutti Attivi, Banda Adattativa intatta, Allocazioni Locked-In e Indice di Restringimento, Stile Dominante (<strong>Dom</strong>) ed Entropia di Flessibilità (<strong>H</strong>), e Regime Sistemico Prevalente.'
+      },
+      {
+        tab: 'profile',
+        selector: '#profile-content > :first-child',
+        title: 'Profilo Visivo e Analisi Multi-Livello',
+        body: 'Esplora il <strong>Radar dei Domini</strong>, il <strong>Simplesso degli Stili</strong>, la <strong>Banda Funzionale</strong>, la triangolazione <strong>Top-Down vs. Bottom-Up</strong>, la tabella <strong>Cross-Nicchia</strong> e il confronto <strong>Pre/Post (T0 → T1)</strong> — oppure i Loop Diadici e gli Archetipi Familiari in Modalità B e C.'
+      },
+      {
+        tab: 'report',
+        selector: '#report-header-actions',
+        title: 'Report Collaborativo, PDF, JSON ed Export R',
+        body: 'Usa <strong>Genera Bozza Automatica</strong> per compilare i 7 punti di restituzione non-patologizzante e <strong>Stampa / Salva PDF</strong> per esportare il report completo. Dalla barra in alto puoi archiviare in locale con <strong>Salva/Carica .JSON</strong> ed esportare in <strong>CSV (R)</strong> per verifica riproducibile (Tab 4).'
+      }
+    ]
+  },
+  es: {
+    btnGuide: 'Tour Guide',
+    stepOf: (i, n) => `Paso ${i} de ${n}`,
+    prev: 'Atrás',
+    next: 'Siguiente →',
+    done: 'Finalizar',
+    steps: [
+      {
+        tab: 'coding',
+        selector: '.banner-gdpr',
+        title: '100% Local y Privacidad (RGPD)',
+        body: 'Todos los cálculos se ejecutan en tu navegador; ningún dato clínico se envía ni almacena en servidores. Introduce siempre un <strong>ID de Caso seudonimizado</strong> y nunca nombres reales.'
+      },
+      {
+        tab: 'coding',
+        selector: '#mode-switcher-wrap',
+        title: 'Tres Modos Clínicos: Individual, Diádico y Familia',
+        body: 'Alterna entre <strong>Modo A (Individual + Pre/Post)</strong>, <strong>Modo B (Diádico: Pareja / Terapia)</strong> con 8 bucles recíprocos, y <strong>Modo C (Familia / Minigrupo, 3–6 miembros)</strong> con Cuota de Carga Sistémica y 5 arquetipos ecológicos.'
+      },
+      {
+        tab: 'coding',
+        selector: '#ui-btnDemo',
+        title: 'Explora al Instante con un Caso Demo',
+        body: 'Haz clic en <strong>Cargar Caso Demo</strong> para cargar un caso completo acorde al modo clínico seleccionado (Individual, Pareja o Familia) y ver todos los gráficos de inmediato.'
+      },
+      {
+        tab: 'coding',
+        selector: '#coding-accordions .acc:first-child',
+        ensureOpenD1: true,
+        title: 'Rejilla de Codificación (72 Ítems) y Nichos Activos',
+        body: 'Puntúa cada ítem en <strong>Saliencia (0–3)</strong> y <strong>Rigidez (0–3)</strong> para calcular el <strong>Lock-In (Sal × Rig)</strong>. Rigidez 0–1 señala un <em>Recurso Adaptativo</em>; rigidez 3 una <em>Asignación Locked-In</em>. Marca los nichos activos: <strong>FoO</strong> (Familia de Origen), <strong>P</strong> (Pareja), <strong>W</strong> (Trabajo/Pares) y <strong>T</strong> (Sesión).'
+      },
+      {
+        tab: 'coding',
+        selector: '#kpi-strip',
+        title: 'Indicadores Sistémicos en Vivo',
+        body: 'Estos 5 indicadores se actualizan al codificar: Constructos Activos, Banda Adaptativa, Asignaciones Locked-In y Ratio de Estrechamiento, Estilo Dominante (<strong>Dom</strong>) y Entropía (<strong>H</strong>), y Régimen Prevalente.'
+      },
+      {
+        tab: 'profile',
+        selector: '#profile-content > :first-child',
+        title: 'Perfil Visual y Análisis Multinivel',
+        body: 'Revisa el <strong>Radar de Dominios</strong>, <strong>Símplex de Estilos</strong>, <strong>Banda Funcional</strong>, triangulación <strong>Top-Down vs. Bottom-Up</strong>, tabla <strong>Inter-Nichos</strong> y comparación <strong>Pre/Post (T0 → T1)</strong>, o los Bucles Diádicos y Arquetipos Familiares en los Modos B y C.'
+      },
+      {
+        tab: 'report',
+        selector: '#report-header-actions',
+        title: 'Informe Colaborativo, PDF, JSON y Exportación R',
+        body: 'Haz clic en <strong>Borrador Automático</strong> para sintetizar los 7 puntos de devolución y en <strong>Imprimir / PDF</strong> para exportar. Usa <strong>Guardar/Cargar .JSON</strong> para archivar localmente y <strong>Exportar CSV (R)</strong> para verificación en Base R (Pestaña 4).'
+      }
+    ]
+  },
+  fr: {
+    btnGuide: 'Tour Guide',
+    stepOf: (i, n) => `Étape ${i} sur ${n}`,
+    prev: 'Retour',
+    next: 'Suivant →',
+    done: 'Terminer',
+    steps: [
+      {
+        tab: 'coding',
+        selector: '.banner-gdpr',
+        title: '100% Local et Confidentiel (RGPD)',
+        body: 'Tous les calculs s’effectuent localement dans votre navigateur : aucune donnée clinique n’est transmise ni stockée sur un serveur. Utilisez toujours un <strong>ID de Cas pseudonymisé</strong> et jamais de nom réel.'
+      },
+      {
+        tab: 'coding',
+        selector: '#mode-switcher-wrap',
+        title: 'Trois Modes Cliniques : Individuel, Dyadique et Famille',
+        body: 'Basculez entre le <strong>Mode A (Individuel + Pré/Post)</strong>, le <strong>Mode B (Dyadique : Couple / Thérapie)</strong> avec 8 boucles réciproques, et le <strong>Mode C (Famille / Mini-Groupe, 3–6 membres)</strong> avec Part de Charge Systémique et 5 archétypes écologiques.'
+      },
+      {
+        tab: 'coding',
+        selector: '#ui-btnDemo',
+        title: 'Tester Immédiatement avec un Cas Démo',
+        body: 'Cliquez sur <strong>Charger Cas Démo</strong> pour remplir un cas complet adapté au mode sélectionné (Individuel, Couple ou Famille) et visualiser aussitôt l’ensemble des graphiques.'
+      },
+      {
+        tab: 'coding',
+        selector: '#coding-accordions .acc:first-child',
+        ensureOpenD1: true,
+        title: 'Grille de Codage (72 Items) et Niches Actives',
+        body: 'Cotez chaque item actif en <strong>Saillance (0–3)</strong> et <strong>Rigidité (0–3)</strong> pour obtenir le <strong>Lock-In (Sal × Rig)</strong>. Rigidité 0–1 indique une <em>Ressource Adaptative</em> ; rigidité 3 une <em>Allocation Verrouillée</em>. Cochez les niches actives : <strong>FoO</strong> (Famille d’Origine), <strong>P</strong> (Partenaire), <strong>W</strong> (Travail/Pairs) et <strong>T</strong> (Séance).'
+      },
+      {
+        tab: 'coding',
+        selector: '#kpi-strip',
+        title: 'Indicateurs Systémiques en Direct',
+        body: 'Ces 5 indicateurs se mettent à jour en temps réel : Construits Actifs, Bande Adaptative, Allocations Verrouillées & Ratio de Rétrécissement, Style Dominant (<strong>Dom</strong>) & Entropie (<strong>H</strong>), et Régime Systémique Prévalent.'
+      },
+      {
+        tab: 'profile',
+        selector: '#profile-content > :first-child',
+        title: 'Profil Visuel et Analyse Multi-Niveaux',
+        body: 'Explorez le <strong>Radar par Domaine</strong>, le <strong>Simplexe des Styles</strong>, la <strong>Bande Fonctionnelle</strong>, la triangulation <strong>Top-Down vs Bottom-Up</strong>, la table <strong>Inter-Niches</strong> et le suivi <strong>Pré/Post (T0 → T1)</strong> — ou les Boucles Dyadiques et Archétypes Familiaux en Modes B et C.'
+      },
+      {
+        tab: 'report',
+        selector: '#report-header-actions',
+        title: 'Rapport Collaboratif, PDF, JSON et Export R',
+        body: 'Cliquez sur <strong>Brouillon Automatique</strong> pour générer les 7 points de restitution puis sur <strong>Imprimer / PDF</strong>. Utilisez <strong>Enregistrer/Charger .JSON</strong> pour archiver localement et <strong>Exporter CSV (R)</strong> pour la vérification Base R (Onglet 4).'
+      }
+    ]
+  }
+};
+
+const tourState = { active: false, idx: 0 };
+
+function startTour() {
+  tourState.active = true;
+  tourState.idx = 0;
+  document.getElementById('tour-shield').classList.remove('hidden');
+  document.getElementById('tour-spotlight').classList.remove('hidden');
+  document.getElementById('tour-popover').classList.remove('hidden');
+  renderTourStep();
+}
+
+function closeTour() {
+  tourState.active = false;
+  document.getElementById('tour-shield').classList.add('hidden');
+  document.getElementById('tour-spotlight').classList.add('hidden');
+  document.getElementById('tour-popover').classList.add('hidden');
+}
+
+function goToTourStep(idx) {
+  const steps = TOUR_I18N[state.lang].steps;
+  if (idx < 0 || idx >= steps.length) return;
+  tourState.idx = idx;
+  renderTourStep();
+}
+
+function prevTourStep() {
+  if (tourState.idx > 0) { tourState.idx--; renderTourStep(); }
+}
+
+function nextTourStep() {
+  const steps = TOUR_I18N[state.lang].steps;
+  if (tourState.idx < steps.length - 1) { tourState.idx++; renderTourStep(); }
+  else closeTour();
+}
+
+function positionTourElements() {
+  if (!tourState.active) return;
+  const pack = TOUR_I18N[state.lang] || TOUR_I18N.en;
+  const step = pack.steps[tourState.idx];
+  const el = document.querySelector(step.selector);
+  const spot = document.getElementById('tour-spotlight');
+  const pop = document.getElementById('tour-popover');
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const popRect = pop.getBoundingClientRect();
+  const popW = popRect.width || Math.min(400, vw - 24);
+  const popH = popRect.height || 200;
+
+  if (!el) {
+    spot.style.top = '50%'; spot.style.left = '50%';
+    spot.style.width = '0px'; spot.style.height = '0px';
+    pop.style.left = Math.max(12, (vw - popW) / 2) + 'px';
+    pop.style.top  = Math.max(12, (vh - popH) / 2) + 'px';
+    return;
+  }
+
+  const r = el.getBoundingClientRect();
+  const pad = 6;
+  const top = Math.max(4, r.top - pad);
+  const left = Math.max(4, r.left - pad);
+  const width = Math.min(vw - left - 4, r.width + pad * 2);
+  const maxSpotH = Math.max(120, Math.min(r.height + pad * 2, vh * 0.52));
+
+  spot.style.top = top + 'px';
+  spot.style.left = left + 'px';
+  spot.style.width = width + 'px';
+  spot.style.height = maxSpotH + 'px';
+
+  const spotBottom = top + maxSpotH;
+  let pTop;
+  if (vh - spotBottom >= popH + 20) {
+    pTop = spotBottom + 14;
+  } else if (top >= popH + 20) {
+    pTop = top - popH - 14;
+  } else {
+    pTop = Math.max(12, vh - popH - 14);
+  }
+  let pLeft = left + (width - popW) / 2;
+  pLeft = Math.max(12, Math.min(vw - popW - 12, pLeft));
+
+  pop.style.top = pTop + 'px';
+  pop.style.left = pLeft + 'px';
+}
+
+function renderTourStep() {
+  if (!tourState.active) return;
+  const pack = TOUR_I18N[state.lang] || TOUR_I18N.en;
+  const steps = pack.steps;
+  const step = steps[tourState.idx];
+
+  if (step.tab && state.tab !== step.tab) setTab(step.tab);
+  if (step.ensureOpenD1 && !state.openDomains.D1) {
+    state.openDomains.D1 = true;
+    renderCodingGrid();
+  }
+
+  document.getElementById('tour-step-badge').textContent = pack.stepOf(tourState.idx + 1, steps.length);
+  document.getElementById('tour-title').textContent = step.title;
+  document.getElementById('tour-body').innerHTML = step.body;
+
+  const prevBtn = document.getElementById('tour-prev');
+  const nextBtn = document.getElementById('tour-next');
+  prevBtn.textContent = pack.prev;
+  prevBtn.style.visibility = tourState.idx === 0 ? 'hidden' : 'visible';
+  nextBtn.textContent = tourState.idx === steps.length - 1 ? pack.done : pack.next;
+
+  document.getElementById('tour-dots').innerHTML = steps.map((_, i) =>
+    `<button type="button" class="tour-dot ${i === tourState.idx ? 'active' : ''}" onclick="goToTourStep(${i})" aria-label="Step ${i + 1}"></button>`
+  ).join('');
+
+  requestAnimationFrame(() => {
+    const el = document.querySelector(step.selector);
+    if (el && !el.closest('.topbar')) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+    }
+    positionTourElements();
+    setTimeout(positionTourElements, 260);
+  });
+}
+
+window.addEventListener('resize', positionTourElements);
+window.addEventListener('scroll', positionTourElements, { passive: true });
+window.addEventListener('keydown', e => {
+  if (!tourState.active) return;
+  if (e.key === 'Escape') closeTour();
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); nextTourStep(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevTourStep(); }
+});
 
 // ==================== BOOT ====================
 renderAll();
