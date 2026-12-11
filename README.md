@@ -16,4 +16,4 @@ Interactive, client-side web application accompanying **Evolutionary Systems The
 - **100% Client-Side (GDPR):** All calculations run locally in the user's browser with zero server-side storage or data transmission. Use pseudonymous Case/System IDs only; never enter identifying patient data.
 
 ## Citation
-*Cheli, S. (2026). Developmental Repertoire Mapping — EST Companion Tool (Version v1.0.0-alpha) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25095188*
+*EvoPsy. (2026). EST-Companion-Tool - Alpha (v1.0.0-alpha) (Version evolutionary_psychotherapy) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25095188*
