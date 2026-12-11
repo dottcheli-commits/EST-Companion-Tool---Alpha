@@ -16,4 +16,4 @@ Interactive, client-side web application accompanying **Evolutionary Systems The
 - **100% Client-Side (GDPR):** All calculations run locally in the user's browser with zero server-side storage or data transmission. Use pseudonymous Case/System IDs only; never enter identifying patient data.
 
 ## Citation
-*Zenodo*
+*Zenodo: 10.5281/zenodo.25095188*
