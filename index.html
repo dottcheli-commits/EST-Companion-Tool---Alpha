@@ -541,7 +541,7 @@
 
   /* Print Styles (Clean PDF Export) */
   @media print {
-    body { background: #fff; font-size: 11.5px; }
+    body { background: #fff; font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .topbar, .tabs, .no-print, .banner-gdpr, .btn, input[type="file"] { display: none !important; }
     .container { max-width: 100%; padding: 0; }
     .card, .chart-card, .kpi { box-shadow: none; break-inside: avoid; border-color: #cbd5e1; }
@@ -1650,10 +1650,44 @@ function renderReportTab() {
   const vis = document.getElementById('report-visuals');
   if (state.mode === 'individual') {
     const met = computeMemberMetrics(state.individual);
-    vis.innerHTML = `<div class="charts-2col" style="margin-top:0;">
-      <div class="chart-card"><h3>${escHtml(t('radarTitle'))}</h3>${renderRadarSVG(met)}</div>
-      <div class="chart-card"><h3>${escHtml(t('simplexTitle'))}</h3>${renderSimplexSVG(met)}</div>
-    </div>`;
+    const nicheRows = ['FoO','P','W','T'].map(n => {
+      const ns = met.nicheStats[n];
+      return `<tr>
+        <td><strong>${escHtml(t('niches')[n])}</strong> (${n})</td>
+        <td>${ns.strategies}</td>
+        <td>${ns.tactics}</td>
+        <td><strong>${ns.total}</strong></td>
+        <td>${ns.locked}</td>
+        <td style="min-width:140px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="bar-track"><div class="bar-fill" style="width:${ns.share.toFixed(0)}%;background:${ns.share >= 50 ? '#dc2626' : '#2563eb'};"></div></div>
+            <span style="min-width:42px;font-weight:700;">${ns.share.toFixed(0)}%</span>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    vis.innerHTML = `
+      <div class="charts-2col" style="margin-top:0;">
+        <div class="chart-card"><h3>${escHtml(t('radarTitle'))}</h3>${renderRadarSVG(met)}</div>
+        <div class="chart-card"><h3>${escHtml(t('simplexTitle'))}</h3>${renderSimplexSVG(met)}</div>
+      </div>
+      <div class="charts-2col">
+        <div class="chart-card"><h3>${escHtml(t('stackedTitle'))}</h3>${renderStackedBarSVG(met)}</div>
+        <div class="chart-card"><h3>${escHtml(t('triangTitle'))}</h3>${renderTriangulationSVG(met)}</div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <h3 class="card-title">${escHtml(t('nicheTitle'))}</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr>
+              <th>${escHtml(t('colNiche'))}</th><th>${escHtml(t('colStrat'))}</th><th>${escHtml(t('colTact'))}</th>
+              <th>${escHtml(t('colTotAct'))}</th><th>${escHtml(t('colNicheLock'))}</th><th>${escHtml(t('colNicheShare'))}</th>
+            </tr></thead>
+            <tbody>${nicheRows}</tbody>
+          </table>
+        </div>
+      </div>`;
   } else if (state.mode === 'dyad') {
     const [mA, mB] = state.dyad.members;
     const loops = computeDyadicLoops(mA, mB);
